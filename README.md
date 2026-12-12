@@ -6,4 +6,6 @@ Gregorian chant sheet music app organized by liturgical season, for the Mass and
 - Mass and Liturgy of the Hours, from the Office of Readings to Compline.
 - iOS and Android, offline.
 
+Architecture diagrams: [`architecture/`](architecture).
+
 Status: planning.
