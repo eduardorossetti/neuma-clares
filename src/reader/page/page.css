@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 24px 32px 48px;
+  background: var(--background);
+  color: var(--text);
+  font-family: "EB Garamond", "EB Garamond Extended", serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+#chant {
+  display: grid;
+  gap: 32px 48px;
+}
+
+.column {
+  min-width: 0;
+}
+
+.column h2 {
+  margin: 0 0 8px;
+  color: var(--rubric);
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.column svg {
+  display: block;
+  overflow: visible;
+  fill: var(--text);
+}
+
+#credit {
+  max-width: 70ch;
+  margin: 40px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+@media (min-width: 900px) {
+  #chant.two-languages {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 599px) {
+  body {
+    padding: 16px 16px 32px;
+  }
+}

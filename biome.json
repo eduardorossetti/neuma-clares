@@ -1,0 +1,126 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              {
+                "source": "react*",
+                "type": false
+              },
+              ":BLANK_LINE:",
+              [
+                {
+                  "source": ":NODE:",
+                  "type": false
+                },
+                {
+                  "source": ":PACKAGE:",
+                  "type": false
+                }
+              ],
+              ":BLANK_LINE:",
+              {
+                "source": ":ALIAS:",
+                "type": false
+              },
+              ":BLANK_LINE:",
+              {
+                "source": ":PATH:",
+                "type": false
+              },
+              ":BLANK_LINE:"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "javascript": {
+    "formatter": {
+      "arrowParentheses": "always",
+      "jsxQuoteStyle": "double",
+      "quoteStyle": "single",
+      "semicolons": "asNeeded",
+      "trailingCommas": "all",
+      "bracketSameLine": false
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "noNestedTernary": "error",
+        "noNonNullAssertion": "off",
+        "noProcessEnv": "error",
+        "useBlockStatements": "error",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "expo-router": {
+                "importNames": ["router"],
+                "message": "Use useRouter(): the global router is unbound when Android recreates the activity."
+              },
+              "react-native": {
+                "importNames": ["Text"],
+                "message": "Use Text from @/components/Text, which applies the app fonts."
+              }
+            }
+          }
+        }
+      },
+      "correctness": {
+        "useExhaustiveDependencies": "off",
+        "useUniqueElementIds": "off"
+      },
+      "suspicious": {
+        "noArrayIndexKey": "off"
+      }
+    }
+  },
+  "files": {
+    "includes": [
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.mts",
+      "**/*.js",
+      "**/*.json",
+      "**/*.css",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/.expo",
+      "!**/expo-env.d.ts",
+      "!**/*.generated.*",
+      "!android",
+      "!ios"
+    ],
+    "ignoreUnknown": true
+  },
+  "overrides": [
+    {
+      "includes": ["src/components/Text.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": "off"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "cinzas-entrada-2",
+  "title": "Chegaram p'ra nós",
+  "titleLa": "Advenerunt nobis",
+  "celebration": "missa",
+  "part": "entrada",
+  "partNumber": 2,
+  "season": "quaresma",
+  "days": ["ash_wednesday"],
+  "alsoFor": "Missas feriais da Quaresma",
+  "mode": "8 G",
+  "source": {
+    "book": "Gradual Simples, fascículo II",
+    "page": 3,
+    "url": "https://github.com/lbssousa/gradual-simples",
+    "adaptedBy": ["Lincoln Haas Hein", "Laércio de Sousa"],
+    "license": "CC BY-SA 4.0"
+  },
+  "status": "a-conferir",
+  "notes": "Chords read from the sisters' sheet. The photo is too small to confirm the liquescent notes, which follow the online source. Also on the sheet, not in the piece: a handwritten 4 with a stroke, and sharps near the clef."
+}

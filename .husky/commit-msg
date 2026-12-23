@@ -1,0 +1,4 @@
+# Repo policy: subject only (no body, trailers, or Co-authored-by).
+subject=$(sed -n '1p' "$1" | tr -d '\r')
+printf '%s\n' "$subject" >"$1"
+pnpm exec commitlint --edit "$1"

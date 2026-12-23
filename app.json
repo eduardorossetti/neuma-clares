@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Neuma Clares",
+    "slug": "neuma-clares",
+    "version": "0.1.0",
+    "scheme": "neumaclares",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#f9f2e6",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.eduardorossetti.neumaclares"
+    },
+    "android": {
+      "package": "com.eduardorossetti.neumaclares",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#f9f2e6"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#f9f2e6"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
