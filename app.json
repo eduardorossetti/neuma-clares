@@ -2,7 +2,14 @@
   "expo": {
     "name": "Neuma Clares",
     "slug": "neuma-clares",
+    "owner": "eduardorossetti",
     "version": "0.1.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/ca98eac0-789a-4c53-a212-92cf06b37457"
+    },
     "scheme": "neumaclares",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -35,6 +42,11 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ca98eac0-789a-4c53-a212-92cf06b37457"
+      }
     }
   }
 }

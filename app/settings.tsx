@@ -1,7 +1,9 @@
 import { StyleSheet, View } from 'react-native'
 
 import Constants from 'expo-constants'
+import * as Updates from 'expo-updates'
 
+import { formatLongDate } from '@/calendar/date'
 import { listPieces } from '@/catalog'
 import { describeSource } from '@/catalog/labels'
 import { Screen } from '@/components/Screen'
@@ -37,6 +39,7 @@ export default function SettingsScreen() {
         <Text>
           Neuma Clares, versão {Constants.expoConfig?.version}. Partituras para a Missa e a Liturgia das Horas.
         </Text>
+        {Updates.createdAt && <Text>Última atualização: {formatLongDate(Updates.createdAt)}.</Text>}
         <Text>As partituras são desenhadas com o exsurge, um programa livre (licença MIT).</Text>
       </View>
       <View style={styles.section}>

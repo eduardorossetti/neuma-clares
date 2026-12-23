@@ -7,7 +7,7 @@ Como o Neuma Clares guarda, confere e desenha as partituras, e como elas chegam 
 - As irmãs leem ao órgão, em um tablet. O app precisa abrir rápido, funcionar sem internet, manter a tela acesa e nunca cortar uma pauta ao meio.
 - O acorde tem que ficar em cima da sua sílaba em qualquer tamanho e em qualquer tela. Isso descarta fotos e PDFs: as notas são guardadas como texto e desenhadas no aparelho.
 - Uma nota errada é pior que uma peça faltando. Nada entra no catálogo sem passar por uma conferência.
-- Poucas leitoras, pouco conteúdo e uma pessoa só na manutenção. Não há servidor para manter, pagar ou proteger.
+- Poucas leitoras, pouco conteúdo e uma pessoa só na manutenção. Não há servidor próprio para manter, pagar ou proteger.
 
 ## Aplicação
 
@@ -45,6 +45,8 @@ Notas, letra e acordes ficam na mesma linha de texto: `<alt>A</alt>Che(g)` é um
 | A página falha ou não responde em 10 segundos | O leitor avisa e oferece tentar de novo |
 | O Android fecha a página para liberar memória | A partitura é desenhada de novo sozinha |
 | Um ajuste salvo está corrompido | Só esse ajuste volta ao padrão |
+| O tablet está sem internet na hora de atualizar | O app abre com o que já tem e tenta de novo na próxima abertura |
+| Uma atualização quebra o app ao abrir | Se for antes da primeira tela, o `expo-updates` volta sozinho para a versão anterior. Depois disso, só outra atualização corrige |
 | Um link aponta para uma peça que não existe | Uma mensagem, com um caminho para a Biblioteca |
 
 ## Decisões
@@ -52,7 +54,8 @@ Notas, letra e acordes ficam na mesma linha de texto: `<alt>A</alt>Che(g)` é um
 | Decisão | Por quê | Rever quando |
 | --- | --- | --- |
 | Notas em texto GABC | Serve em qualquer tela, permite trocar acordes e idioma, arquivos pequenos | Uma partitura não puder ser escrita em notação quadrada |
-| Catálogo dentro do app | Funciona sem internet por construção e é revisado como código | As peças novas forem necessárias antes das versões novas |
+| Catálogo dentro do app | Funciona sem internet por construção e é revisado como código | As irmãs precisarem criar peças no próprio tablet |
+| EAS Update para partituras novas | Chegam sem reinstalar o APK, e o app continua funcionando sem internet | O plano gratuito não bastar |
 | Sem banco de dados | Algumas centenas de peças cabem na memória | A busca ou as anotações pessoais não couberem mais em um arquivo |
 | Página web para o leitor | Usa um desenhador já mantido em vez de escrever um | O exsurge desenhar sem navegador |
 | APK direto | Poucos tablets, sem análise de loja | O app abrir ao público |
@@ -61,7 +64,15 @@ Notas, letra e acordes ficam na mesma linha de texto: `<alt>A</alt>Che(g)` é um
 
 ![Montagem e distribuição](distribution.svg)
 
-`pnpm android` monta o app no computador de quem desenvolve. Os ganchos de commit rodam a conferência do catálogo, o Biome e o TypeScript. O perfil `preview` do [`eas.json`](../eas.json) está pronto para gerar o APK, mas o projeto no EAS ainda não foi criado.
+`pnpm android` monta o app no computador de quem desenvolve. Os ganchos de commit rodam a conferência do catálogo, o Biome e o TypeScript. O perfil `preview` do [`eas.json`](../eas.json) está pronto para gerar o APK, que ainda não foi gerado.
+
+### Atualizações
+
+Partituras, textos e telas chegam aos tablets com `pnpm publish:update`, sem APK novo. O comando roda antes o lint, os testes e a conferência do catálogo, e não envia nada se algo falhar.
+
+O tablet procura novidades quando o app abre. Ele não espera por elas: abre com o que tem, baixa em segundo plano e troca na abertura seguinte. Assim nada muda no meio de uma celebração.
+
+O APK novo só é necessário quando muda a parte nativa: versão do Expo, biblioteca com código nativo, ícone ou `app.json`. Nesse caso, aumente o `version` do `app.json` antes de gerar. Um tablet só recebe atualizações feitas para a mesma `version` que está instalada nele, então quem ficou com o APK antigo não recebe algo que não consegue abrir.
 
 ## Tecnologias
 
